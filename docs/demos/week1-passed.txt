@@ -1,0 +1,63 @@
+ID                  = 151cc76c-99c3-12b2-9f52-b8bc03efb90c
+Eval ID             = 252a8985
+Name                = demo-app.app[0]
+Node ID             = 99f5abd2
+Node Name           = lab
+Job ID              = demo-app
+Job Version         = 0
+Client Status       = running
+Client Description  = Tasks are running
+Desired Status      = run
+Desired Description = <none>
+Created             = 7m47s ago
+Modified            = 7m18s ago
+Deployment ID       = 8d441a7e
+Deployment Health   = healthy
+
+Task "hello" is "running"
+Task Resources:
+CPU      Memory  Disk     Addresses
+100 MHz  64 MiB  300 MiB  
+
+Task Events:
+Started At     = 2026-12-16T16:37:35Z
+Finished At    = N/A
+Total Restarts = 0
+Last Restart   = N/A
+
+Recent Events:
+Time                       Type        Description
+2026-12-16T17:37:35+01:00  Started     Task started by client
+2026-12-16T17:37:16+01:00  Driver      Downloading image
+2026-12-16T17:37:16+01:00  Task Setup  Building Task Directory
+2026-12-16T17:37:16+01:00  Received    Task received by client
+2026-12-16T17:00:40.516+0100 [INFO]  core: updated cluster data protection call counts: prefix=local/ currentMonth="2026-12-16 16:00:40.511148017 +0000 UTC"
+2026-12-16T17:10:40.512+0100 [INFO]  core: updated replicated hwm role and managed key counts: prefix=replicated/ currentMonth="2026-12-16 16:10:40.511797537 +0000 UTC"
+2026-12-16T17:10:40.512+0100 [INFO]  core: updated replicated max kv counts: prefix=replicated/ currentMonth="2026-12-16 16:10:40.511797537 +0000 UTC"
+2026-12-16T17:10:40.513+0100 [INFO]  core: updated local max role and managed key counts: prefix=local/ currentMonth="2026-12-16 16:10:40.511797537 +0000 UTC"
+2026-12-16T17:10:40.513+0100 [INFO]  core: updated local max kv counts: prefix=local/ currentMonth="2026-12-16 16:10:40.511797537 +0000 UTC"
+2026-12-16T17:10:40.514+0100 [INFO]  core: updated local max external plugin counts: prefix=local/ currentMonth="2026-12-16 16:10:40.511797537 +0000 UTC"
+2026-12-16T17:10:40.514+0100 [INFO]  core: updated local kmip enabled: prefix=local/ currentMonth="2026-12-16 16:10:40.511797537 +0000 UTC"
+2026-12-16T17:10:40.515+0100 [INFO]  core: updated cluster data protection call counts: prefix=local/ currentMonth="2026-12-16 16:10:40.511797537 +0000 UTC"
+2026-12-16T17:20:40.511+0100 [INFO]  core: updated replicated hwm role and managed key counts: prefix=replicated/ currentMonth="2026-12-16 16:20:40.511130908 +0000 UTC"
+2026-12-16T17:20:40.511+0100 [INFO]  core: updated replicated max kv counts: prefix=replicated/ currentMonth="2026-12-16 16:20:40.511130908 +0000 UTC"
+2026-12-16T17:20:40.511+0100 [INFO]  core: updated local max role and managed key counts: prefix=local/ currentMonth="2026-12-16 16:20:40.511130908 +0000 UTC"
+2026-12-16T17:20:40.511+0100 [INFO]  core: updated local max kv counts: prefix=local/ currentMonth="2026-12-16 16:20:40.511130908 +0000 UTC"
+2026-12-16T17:20:40.512+0100 [INFO]  core: updated local max external plugin counts: prefix=local/ currentMonth="2026-12-16 16:20:40.511130908 +0000 UTC"
+2026-12-16T17:20:40.512+0100 [INFO]  core: updated local kmip enabled: prefix=local/ currentMonth="2026-12-16 16:20:40.511130908 +0000 UTC"
+2026-12-16T17:20:40.512+0100 [INFO]  core: updated cluster data protection call counts: prefix=local/ currentMonth="2026-12-16 16:20:40.511130908 +0000 UTC"
+2026-12-16T17:23:48.367+0100 [INFO]  expiration: revoked lease: lease_id=auth/jwt-nomad/login/hfa769566bb4038cb11b464a65a198ca816ab7136455ff04c6ab64429911143fc
+2026-12-16T17:30:40.512+0100 [INFO]  core: updated replicated hwm role and managed key counts: prefix=replicated/ currentMonth="2026-12-16 16:30:40.511225294 +0000 UTC"
+2026-12-16T17:30:40.512+0100 [INFO]  core: updated replicated max kv counts: prefix=replicated/ currentMonth="2026-12-16 16:30:40.511225294 +0000 UTC"
+2026-12-16T17:30:40.512+0100 [INFO]  core: updated local max role and managed key counts: prefix=local/ currentMonth="2026-12-16 16:30:40.511225294 +0000 UTC"
+2026-12-16T17:30:40.512+0100 [INFO]  core: updated local max kv counts: prefix=local/ currentMonth="2026-12-16 16:30:40.511225294 +0000 UTC"
+2026-12-16T17:30:40.513+0100 [INFO]  core: updated local max external plugin counts: prefix=local/ currentMonth="2026-12-16 16:30:40.511225294 +0000 UTC"
+2026-12-16T17:30:40.513+0100 [INFO]  core: updated local kmip enabled: prefix=local/ currentMonth="2026-12-16 16:30:40.511225294 +0000 UTC"
+2026-12-16T17:30:40.514+0100 [INFO]  core: updated cluster data protection call counts: prefix=local/ currentMonth="2026-12-16 16:30:40.511225294 +0000 UTC"
+2026-12-16T17:40:40.512+0100 [INFO]  core: updated replicated hwm role and managed key counts: prefix=replicated/ currentMonth="2026-12-16 16:40:40.511081425 +0000 UTC"
+2026-12-16T17:40:40.513+0100 [INFO]  core: updated replicated max kv counts: prefix=replicated/ currentMonth="2026-12-16 16:40:40.511081425 +0000 UTC"
+2026-12-16T17:40:40.513+0100 [INFO]  core: updated local max role and managed key counts: prefix=local/ currentMonth="2026-12-16 16:40:40.511081425 +0000 UTC"
+2026-12-16T17:40:40.513+0100 [INFO]  core: updated local max kv counts: prefix=local/ currentMonth="2026-12-16 16:40:40.511081425 +0000 UTC"
+2026-12-16T17:40:40.515+0100 [INFO]  core: updated local max external plugin counts: prefix=local/ currentMonth="2026-12-16 16:40:40.511081425 +0000 UTC"
+2026-12-16T17:40:40.515+0100 [INFO]  core: updated local kmip enabled: prefix=local/ currentMonth="2026-12-16 16:40:40.511081425 +0000 UTC"
+2026-12-16T17:40:40.517+0100 [INFO]  core: updated cluster data protection call counts: prefix=local/ currentMonth="2026-12-16 16:40:40.511081425 +0000 UTC"

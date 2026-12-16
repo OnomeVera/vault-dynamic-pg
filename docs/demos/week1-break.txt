@@ -1,0 +1,46 @@
+ID                  = 75d6dfa9-5dfd-55df-c43c-6be6710795d3
+Eval ID             = a54c4331
+Name                = demo-app.app[0]
+Node ID             = 99f5abd2
+Node Name           = lab
+Job ID              = demo-app
+Job Version         = 0
+Client Status       = failed
+Client Description  = Failed tasks
+Desired Status      = run
+Desired Description = <none>
+Created             = 12m35s ago
+Modified            = 12m34s ago
+Deployment ID       = e8296487
+Deployment Health   = unhealthy
+
+Task "hello" is "dead"
+Task Resources:
+CPU      Memory  Disk     Addresses
+100 MHz  64 MiB  300 MiB  
+
+Task Events:
+Started At     = N/A
+Finished At    = 2026-12-16T16:59:30Z
+Total Restarts = 0
+Last Restart   = N/A
+
+Recent Events:
+Time                       Type              Description
+2026-12-16T17:59:30+01:00  Alloc Unhealthy   Unhealthy because of failed task
+2026-12-16T17:59:30+01:00  Not Restarting    Error was unrecoverable
+2026-12-16T17:59:30+01:00  Task hook failed  vault: failed to derive Vault token for identity vault_default: failed to login with JWT: Error making API request.
+
+URL: PUT http://127.0.0.1:8200/v1/auth/jwt-nomad/login
+Code: 400. Errors:
+
+* error validating token: invalid audience (aud) claim: audience claim does not match any expected audience
+2026-12-16T17:59:30+01:00  Killing           Vault: failed to derive vault token: failed to derive Vault token for identity vault_default: failed to login with JWT: Error making API request.
+
+URL: PUT http://127.0.0.1:8200/v1/auth/jwt-nomad/login
+Code: 400. Errors:
+
+* error validating token: invalid audience (aud) claim: audience claim does not match any expected audience
+2026-12-16T17:59:30+01:00  Task Setup        Building Task Directory
+2026-12-16T17:59:30+01:00  Received          Task received by client
+2026-12-16T18:07:16.817+0100 [INFO]  expiration: revoked lease: lease_id=auth/jwt-nomad/login/h5f5e95a2d16bfdb7626a2b093d5e179236d17fcf0f7319946979e5946b0f1ddd
