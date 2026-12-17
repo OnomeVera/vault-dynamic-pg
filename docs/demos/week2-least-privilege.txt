@@ -1,0 +1,21 @@
+== READ-ONLY login (v-token-demo-ro-00sVTU7Mh6JHcDweuwN9-1797548194) ==
+-- 1. read app.orders (expect: works)
+ id | item |          created_at           
+----+------+-------------------------------
+  1 | demo | 2026-12-17 22:48:43.565754+00
+(1 row)
+
+-- 2. write app.orders (expect: permission denied for table)
+ERROR:  permission denied for table orders
+-- 3. read hr.salaries (expect: permission denied for schema)
+ERROR:  permission denied for schema hr
+LINE 1: select * from hr.salaries
+                      ^
+
+== READ-WRITE login (v-token-demo-rw-9tY4lY98IHameym7uQpn-1797548218) ==
+-- 4. write app.orders (expect: INSERT 0 1)
+INSERT 0 1
+-- 5. read hr.salaries (expect: permission denied for schema)
+ERROR:  permission denied for schema hr
+LINE 1: select * from hr.salaries
+                      ^

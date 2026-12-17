@@ -4,7 +4,7 @@ Vault-issued dynamic PostgreSQL credentials for Nomad jobs, using workload ident
 
 ## Status
 - [x] Week 1: Vault JWT auth linked to Nomad, smoke job reads a secret
-- [ ] Week 2: Postgres, database secrets engine, least privilege, rotate-root
+- [x] Week 2: Postgres, database engine, least privilege, rotate-root, expiry and revoke demos
 - [ ] Week 3: Demo job with renewal, rotation and revocation
 - [ ] Week 4: Migration plan and runbook
 
@@ -20,3 +20,12 @@ Vault-issued dynamic PostgreSQL credentials for Nomad jobs, using workload ident
 
 ## Re-run
     ./vault/01-jwt-auth.sh
+
+## Week 2 demos
+- Least privilege: `docs/demos/week2-least-privilege.txt` (read-only login cannot write, nobody can read `hr`)
+- rotate-root: `docs/demos/week2-rotate-root.txt` (old admin password rejected)
+- Expiry: `docs/demos/week2-expiry.txt` (login expires, Vault drops it, open session killed)
+- Revoke break: `docs/demos/week2-revoke-break.txt` (missing `pg_signal_backend` leaves revoke failing and session alive)
+
+## Why 1h and 24h
+`default_ttl=1h` limits how long a leaked password works. `max_ttl=24h` forces a brand-new login at least daily. Demos use 2m/6m via `DEFAULT_TTL=2m MAX_TTL=6m ./vault/02-database.sh`.

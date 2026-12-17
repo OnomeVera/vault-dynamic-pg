@@ -1,0 +1,42 @@
+== BREAK: pg_signal_backend removed ==
+Error revoking lease database/creds/demo-ro/7qo7Uf4lR45WCfmmlwoBGpcw: Error making API request.
+
+URL: PUT http://127.0.0.1:8200/v1/sys/leases/revoke/database/creds/demo-ro/7qo7Uf4lR45WCfmmlwoBGpcw
+Code: 400. Errors:
+
+* failed to revoke entry: resp: (*logical.Response)(nil) err: ERROR: permission denied to terminate process (SQLSTATE 42501)
+-- session still alive?
+                     usename                     | state  
+-------------------------------------------------+--------
+ v-token-demo-ro-AjTWfD1vJgYrSndw4x7F-1797549986 | active
+(1 row)
+
+-- role still exists? can it log in?
+                     rolname                     | rolcanlogin 
+-------------------------------------------------+-------------
+ v-token-demo-ro-AjTWfD1vJgYrSndw4x7F-1797549986 | t
+(1 row)
+
+-- lease state:
+Key             Value
+---             -----
+expire_time     2026-12-18T01:26:26.094758902+01:00
+id              database/creds/demo-ro/7qo7Uf4lR45WCfmmlwoBGpcw
+issue_time      2026-12-18T00:26:26.094758702+01:00
+last_renewal    <nil>
+renewable       true
+ttl             59m31s
+== FIX: pg_signal_backend restored ==
+ rolname 
+---------
+(0 rows)
+
+ usename 
+---------
+(0 rows)
+
+FATAL:  terminating connection due to administrator command
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+connection to server was lost

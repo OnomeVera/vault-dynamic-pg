@@ -1,0 +1,32 @@
+== BEFORE: 00:09:35 ==
+                     rolname                     |     rolvaliduntil      
+-------------------------------------------------+------------------------
+ v-token-demo-ro-MrADYmQeDM0oHW5NXOFQ-1797548936 | 2026-12-17 23:11:01+00
+(1 row)
+
+                     usename                     | state  |        query         
+-------------------------------------------------+--------+----------------------
+ v-token-demo-ro-MrADYmQeDM0oHW5NXOFQ-1797548936 | active | select pg_sleep(600)
+(1 row)
+
+expire_time     2026-12-18T00:10:56.380412543+01:00
+ttl             1m20s
+
+== AFTER: 00:12:43 ==
+ rolname 
+---------
+(0 rows)
+
+ usename 
+---------
+(0 rows)
+
+-- try to log in with the expired login:
+psql: error: connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "v-token-demo-ro-MrADYmQeDM0oHW5NXOFQ-1797548936"
+-- the background session ended with:
+FATAL:  terminating connection due to administrator command
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+connection to server was lost
+
