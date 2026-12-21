@@ -1,0 +1,28 @@
+== login sequence (FAILED = consecutive failed passes) ==
+     67 v-jwt-noma-demo-rw-WiAjIwyPwraPkUDTY2Rz-1797862837
+     64 v-jwt-noma-demo-rw-Xsl4whZfc1Icu3I6hSgC-1797863172
+     65 v-jwt-noma-demo-rw-RCACx9Kp4ygxow4gfiLg-1797863502
+     66 v-jwt-noma-demo-rw-6CTj4G5SJNsVqI2PcUqh-1797863833
+     65 v-jwt-noma-demo-rw-3eWEOSrAwToAQDc10Vm3-1797864167
+     66 v-jwt-noma-demo-rw-fEhFQvS3qrHiFx3w93rr-1797864503
+     65 v-jwt-noma-demo-rw-StG2Ty9D7TeNigl9nKtg-1797864836
+     65 v-jwt-noma-demo-rw-4umg49kLjeSA2jPSTfs2-1797865167
+     66 v-jwt-noma-demo-rw-wc0hYOqzop0NfHMJYQqb-1797865496
+     13 v-jwt-noma-demo-rw-ZSGA4QWrfCOjHHUQsjup-1797865830
+      5 FAILED
+     29 v-jwt-noma-demo-rw-fbnzYAKqhmZRMJWvTIHf-1797866010
+      9 FAILED
+     66 v-jwt-noma-demo-rw-Hobk6Wm90E0pFDb8Xqae-1797866198
+     65 v-jwt-noma-demo-rw-flZynYQ2Cs2PrKCOJl6C-1797866532
+     66 v-jwt-noma-demo-rw-HgIjSMWLqX8Jaa60lhoE-1797866861
+     65 v-jwt-noma-demo-rw-M1SnBfJC0iXN9oZJqYI8-1797867196
+     65 v-jwt-noma-demo-rw-8QK0djyVtOhthakvvhQO-1797867525
+     67 v-jwt-noma-demo-rw-0JtUwSQGKItByuW8eQYO-1797867856
+     67 v-jwt-noma-demo-rw-WZpA3aEKA9TzTafrPE1T-1797868191
+     14 v-jwt-noma-demo-rw-R96EMXScTL1D8YV1ekxQ-1797868527
+== task restarts (expect 0) ==
+0
+== policy present? ==
+path "database/creds/demo-ro" { capabilities = ["read"]}
+path "database/creds/demo-rw" { capabilities = ["read"]}
+path "secret/data/hello" { capabilities = ["read"]}
