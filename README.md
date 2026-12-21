@@ -5,7 +5,7 @@ Vault-issued dynamic PostgreSQL credentials for Nomad jobs, using workload ident
 ## Status
 - [x] Week 1: Vault JWT auth linked to Nomad, smoke job reads a secret
 - [x] Week 2: Postgres, database engine, least privilege, rotate-root, expiry and revoke demos
-- [ ] Week 3: Demo job with renewal, rotation and revocation
+- [x] Week 3: Demo job with template, rotation without restart, revoke demos
 - [ ] Week 4: Migration plan and runbook
 
 ## Security rules for this repo
@@ -29,3 +29,11 @@ Vault-issued dynamic PostgreSQL credentials for Nomad jobs, using workload ident
 
 ## Why 1h and 24h
 `default_ttl=1h` limits how long a leaked password works. `max_ttl=24h` forces a brand-new login at least daily. Demos use 2m/6m via `DEFAULT_TTL=2m MAX_TTL=6m ./vault/02-database.sh`.
+
+## Week 3 demos
+- Rotation with zero restarts: `docs/demos/week3-rotation.txt` (8 logins, 0 restarts; 6 FAILED during one VM pause, self-recovered)
+- Acceptance test: `tests/rotate.sh`, result in `docs/demos/week3-rotate-test.txt` (3 logins, 0 restarts, 0 failed, PASS)
+- Revoke behaviour: `docs/demos/week3-revoke.txt` (revoked lease is replaced automatically after ~2 min)
+
+## Why change_mode = "noop"
+The app re-reads `secrets/db.env` on every pass, so Nomad only rewrites the file. `signal` suits apps that reload on SIGHUP. `restart` is the fallback for apps that read credentials only at startup.
