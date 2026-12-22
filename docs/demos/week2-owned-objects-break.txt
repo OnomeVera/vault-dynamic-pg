@@ -1,0 +1,74 @@
+== BREAK: login owns app.scratch, revoke.sql has no OWNED handling ==
+Error revoking lease database/creds/demo-rw/UvyFjbeyJoLgyrfAQTMbrZQM: Error making API request.
+
+URL: PUT http://127.0.0.1:8200/v1/sys/leases/revoke/database/creds/demo-rw/UvyFjbeyJoLgyrfAQTMbrZQM
+Code: 400. Errors:
+
+* failed to revoke entry: resp: (*logical.Response)(nil) err: ERROR: role "v-token-demo-rw-nyjGLsXa7VvUhHn010Ye-1797886989" cannot be dropped because some objects depend on it (SQLSTATE 2BP01)
+                     rolname                     | rolcanlogin 
+-------------------------------------------------+-------------
+ v-token-demo-rw-nyjGLsXa7VvUhHn010Ye-1797886989 | t
+(1 row)
+
+ tablename |                   tableowner                    
+-----------+-------------------------------------------------
+ scratch   | v-token-demo-rw-nyjGLsXa7VvUhHn010Ye-1797886989
+(1 row)
+
+== FIX: REASSIGN OWNED + DROP OWNED added ==
+Error revoking lease database/creds/demo-rw/UvyFjbeyJoLgyrfAQTMbrZQM: Error making API request.
+
+URL: PUT http://127.0.0.1:8200/v1/sys/leases/revoke/database/creds/demo-rw/UvyFjbeyJoLgyrfAQTMbrZQM
+Code: 400. Errors:
+
+* failed to revoke entry: resp: (*logical.Response)(nil) err: ERROR: permission denied to reassign objects (SQLSTATE 42501)
+                     rolname                     
+-------------------------------------------------
+ v-token-demo-rw-nyjGLsXa7VvUhHn010Ye-1797886989
+(1 row)
+
+ tablename |                   tableowner                    
+-----------+-------------------------------------------------
+ scratch   | v-token-demo-rw-nyjGLsXa7VvUhHn010Ye-1797886989
+(1 row)
+
+== FIX 2: vault_admin made member of the login, then retry ==
+Error revoking lease database/creds/demo-rw/UvyFjbeyJoLgyrfAQTMbrZQM: Error making API request.
+
+URL: PUT http://127.0.0.1:8200/v1/sys/leases/revoke/database/creds/demo-rw/UvyFjbeyJoLgyrfAQTMbrZQM
+Code: 400. Errors:
+
+* failed to revoke entry: resp: (*logical.Response)(nil) err: ERROR: permission denied to reassign objects (SQLSTATE 42501)
+                     rolname                     
+-------------------------------------------------
+ v-token-demo-rw-nyjGLsXa7VvUhHn010Ye-1797886989
+(1 row)
+
+ tablename |                   tableowner                    
+-----------+-------------------------------------------------
+ scratch   | v-token-demo-rw-nyjGLsXa7VvUhHn010Ye-1797886989
+(1 row)
+
+== FIX 3: vault_admin given INHERIT+SET on the login, then retry ==
+Success! Revoked lease: database/creds/demo-rw/UvyFjbeyJoLgyrfAQTMbrZQM
+ rolname 
+---------
+(0 rows)
+
+ tablename |  tableowner  
+-----------+--------------
+ scratch   | app_migrator
+(1 row)
+
+== PROOF: fresh login owns app.scratch2, createrole_self_grant set ==
+Success! Revoked lease: database/creds/demo-rw/jFEyM0rTiOU4BeYqC4hSaRU1
+ rolname 
+---------
+(0 rows)
+
+ tablename |  tableowner  
+-----------+--------------
+ scratch   | app_migrator
+ scratch2  | app_migrator
+(2 rows)
+

@@ -21,3 +21,9 @@ ALTER DEFAULT PRIVILEGES IN SCHEMA app GRANT SELECT, INSERT, UPDATE, DELETE ON T
 CREATE ROLE vault_admin WITH LOGIN PASSWORD :'vpw' CREATEROLE;
 GRANT app_ro, app_rw TO vault_admin WITH ADMIN OPTION;
 GRANT pg_signal_backend TO vault_admin;
+
+-- Owner of last resort for objects a dynamic login creates; used by revoke.sql
+CREATE ROLE app_migrator NOLOGIN;
+GRANT app_migrator TO vault_admin;
+-- Postgres 16: lets vault_admin REASSIGN/DROP OWNED for the logins it creates
+ALTER ROLE vault_admin SET createrole_self_grant = 'set, inherit';
