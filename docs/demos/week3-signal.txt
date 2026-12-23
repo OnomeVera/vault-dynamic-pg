@@ -1,0 +1,17 @@
+== SIGNAL variant: reload events ==
+      1 RELOADED credentials as v-jwt-noma-demo-rw-pjLfHXKFz00C7nifCBoa-1798025998
+      1 RELOADED credentials as v-jwt-noma-demo-rw-uegkCZIiIFgYixtWllpM-1798026333
+      1 RELOADED credentials as v-jwt-noma-demo-rw-4iRfJBt8Eb02VM19Nm0f-1798026665
+== restarts (expect 0) ==
+0
+== task events ==
+
+
+==> View allocation details in the Web UI: http://127.0.0.1:4646/ui/allocations/960e9330-518c-3ec4-3f37-ea449dee4388
+Recent Events:
+Time                       Type        Description
+2026-12-23T12:51:11+01:00  Signaling   Template re-rendered
+2026-12-23T12:45:43+01:00  Signaling   Template re-rendered
+2026-12-23T12:40:00+01:00  Started     Task started by client
+2026-12-23T12:39:57+01:00  Task Setup  Building Task Directory
+2026-12-23T12:39:57+01:00  Received    Task received by client
