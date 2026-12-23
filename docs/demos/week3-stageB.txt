@@ -1,0 +1,12 @@
+== STAGE B: policy deleted, then all demo-rw leases revoked ==
+12:14:22
+Success! Deleted policy: demo-app
+All revocation operations queued successfully!
+2026-12-23 12:14:09.974573+00|v-jwt-noma-demo-rw-kCRflI8WCxcsmMJR2Cy0-1798027913
+2026-12-23 12:14:15.000781+00|v-jwt-noma-demo-rw-kCRflI8WCxcsmMJR2Cy0-1798027913
+2026-12-23 12:14:20.026575+00|v-jwt-noma-demo-rw-kCRflI8WCxcsmMJR2Cy0-1798027913
+FAILED as v-jwt-noma-demo-rw-kCRflI8WCxcsmMJR2Cy0-1798027913
+FAILED as v-jwt-noma-demo-rw-kCRflI8WCxcsmMJR2Cy0-1798027913
+FAILED as v-jwt-noma-demo-rw-kCRflI8WCxcsmMJR2Cy0-1798027913
+== v- roles left in Postgres (expect 0) ==
+0

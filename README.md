@@ -37,3 +37,8 @@ Vault-issued dynamic PostgreSQL credentials for Nomad jobs, using workload ident
 
 ## Why change_mode = "noop"
 The app re-reads `secrets/db.env` on every pass, so Nomad only rewrites the file. `signal` suits apps that reload on SIGHUP. `restart` is the fallback for apps that read credentials only at startup.
+
+## Week 3 additions
+- signal vs restart: `docs/demos/week3-signal.txt` (0 restarts, SIGHUP reload) vs `docs/demos/week3-restart.txt` (task restarted at each rotation)
+- Revoke cutting access: `docs/demos/week3-stageB.txt` (policy deleted first, no replacement login, restored policy recovers without restart)
+- Owned objects on revoke: `docs/demos/week2-owned-objects-break.txt`
